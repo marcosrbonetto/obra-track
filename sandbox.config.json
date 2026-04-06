@@ -1,0 +1,9 @@
+{
+  "template": "vite-react-ts",
+  "infiniteLoopProtection": true,
+  "hardReloadOnChange": false,
+  "view": "browser",
+  "container": {
+    "node": "18"
+  }
+}

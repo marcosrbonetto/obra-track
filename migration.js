@@ -1,175 +1,3833 @@
 /**
- * ObraTrack — Migration Script
- * Importa los datos de tus Excel a Supabase automáticamente.
+ * ObraTrack — Migration Script v2 (datos actualizados)
+ * 
+ * USO desde la consola del browser (con sesión activa en ObraTrack):
+ *   1. Copiar TODO este archivo
+ *   2. Pegarlo en DevTools → Console
+ *   3. Ejecutar: runMigration(window._supabase)
  *
- * USO (desde la app, en la consola del browser con sesión activa):
- *   1. Abrí ObraTrack en Chrome
- *   2. Iniciá sesión como admin
- *   3. Abrí DevTools → Console
- *   4. Pegá este script completo y ejecutalo
- *
- * O desde Node.js:
- *   npm install @supabase/supabase-js
- *   VITE_SUPABASE_URL=... VITE_SUPABASE_ANON_KEY=... node migration.js
+ * IMPORTANTE: Si ya corriste una migración anterior, primero borrá
+ * los proyectos desde Supabase → Table Editor → proyectos → Delete all rows
+ * O ejecutá en SQL Editor:
+ *   DELETE FROM proyecto_usuarios; DELETE FROM gastos; DELETE FROM pozo;
+ *   DELETE FROM personas; DELETE FROM tags; DELETE FROM proyectos;
  */
 
-const MIGRATION_DATA = [
+const MIGRATION_DATA = 
+[
   {
-    nombre: "Duplex 1",
-    direccion: "Cuestas Mza 129 lote 16, Córdoba",
-    fecha_inicio: "2024-04-30",
-    color: "#E86A2B",
-    personas: [
-      { nombre: "Marcos",  rol: "dueno" },
-      { nombre: "Ricardo", rol: "dueno" },
+    "nombre": "Duplex 1",
+    "gastos": [
+      {
+        "descripcion": "Terreno Cuestas Mza 129 lote 16",
+        "proveedor": null,
+        "tipo": "terreno",
+        "monto_ars": 26617500.0,
+        "cotizacion_usd": 1050.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-04-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Comision y sellados",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 321300.0,
+        "cotizacion_usd": 1050.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-04-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Amojonamiento Manantiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 344718.0,
+        "cotizacion_usd": 1100.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-05-14",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 53922.0,
+        "cotizacion_usd": 1100.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-05-15",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Planos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 653300.0,
+        "cotizacion_usd": 1390.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-07-18",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 75900.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-08-15",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Permiso de edificacion",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 432354.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-08-16",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Replanteo",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 29366.4,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-08-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas y muni",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 98425.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-09-16",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Movimiento de Suelo",
+        "proveedor": "Simon Construcciones",
+        "tipo": "pago_mo",
+        "monto_ars": 863583.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-10-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 84109.2,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-10-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 118654.9,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-10-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Pilar Luz - Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 218388.8,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-10-24",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales Pilar",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 25204.2,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-10-25",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 714000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-10-28",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Puertas y ventanas, coloc y flete",
+        "proveedor": "La Banderola - Fernando",
+        "tipo": "compra",
+        "monto_ars": 7361950.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-01",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2x Griferia monocomando cocina",
+        "proveedor": "Marca Kubel - mercado libre",
+        "tipo": "compra",
+        "monto_ars": 66490.0,
+        "cotizacion_usd": 1132.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2x Griferias FV pampa ducha bidet antebaño",
+        "proveedor": "Mercado libre",
+        "tipo": "compra",
+        "monto_ars": 371328.0,
+        "cotizacion_usd": 1132.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Inodoro, bidet y vanitori",
+        "proveedor": "Darsie",
+        "tipo": "compra",
+        "monto_ars": 1931391.0,
+        "cotizacion_usd": 1115.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles, caño pvc, hierro",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 910780.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-11",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 91982.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-12",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Reduce,cloaca, pilar",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 299337.75,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-13",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Ceramico Arcadia Marfil 157m2 y legno nogal 35m2",
+        "proveedor": "Darsie",
+        "tipo": "compra",
+        "monto_ars": 1063944.0,
+        "cotizacion_usd": 1109.95,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-13",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles, cloaca, codo darsie",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 395500.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "2 Bachas Piazza Baño PA",
+        "proveedor": "Mercado Libre",
+        "tipo": "compra",
+        "monto_ars": 126967.0,
+        "cotizacion_usd": 1137.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2 Monocomando Baño PA",
+        "proveedor": "Mercado Libre",
+        "tipo": "compra",
+        "monto_ars": 132719.0,
+        "cotizacion_usd": 1137.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Set Accesorios Peirano para baños",
+        "proveedor": "Mercado libre",
+        "tipo": "compra",
+        "monto_ars": 200622.0,
+        "cotizacion_usd": 1127.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-22",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "ladrillo 6x13 4x18, hierro",
+        "proveedor": "Platea - Terralon",
+        "tipo": "compra",
+        "monto_ars": 984515.0,
+        "cotizacion_usd": 1115.15,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hormigon",
+        "proveedor": "Platea - Terralon",
+        "tipo": "compra",
+        "monto_ars": 1733118.0,
+        "cotizacion_usd": 1115.15,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 7910.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillos, malla, cemento",
+        "proveedor": "Corralon emanuel",
+        "tipo": "compra",
+        "monto_ars": 288150.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-11-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillo bloque",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 826800.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillo bloque resto",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 104000.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañil",
+        "proveedor": "Pared Fondo",
+        "tipo": "pago_mo",
+        "monto_ars": 349050.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas diciembre",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 103740.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañil",
+        "proveedor": "Tapia",
+        "tipo": "pago_mo",
+        "monto_ars": 694200.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 48282.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-11",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañil",
+        "proveedor": "Tapia",
+        "tipo": "pago_mo",
+        "monto_ars": 613210.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-13",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Caños desague patio",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 140660.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-15",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Items de instalacion electrica y bajada de luz",
+        "proveedor": "Electro Alem Carafa",
+        "tipo": "compra",
+        "monto_ars": 854802.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-16",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "8x Plafon neutro 30x30 24w cuadrados",
+        "proveedor": "Mercado Libre",
+        "tipo": "compra",
+        "monto_ars": 94012.0,
+        "cotizacion_usd": 1122.665393,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-16",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2x Lampara comedor 4 led dicroica",
+        "proveedor": "Mercado Libre",
+        "tipo": "compra",
+        "monto_ars": 126504.0,
+        "cotizacion_usd": 1122.58408,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-16",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2x Spot 3 led dicroica living",
+        "proveedor": "Mercado Libre",
+        "tipo": "compra",
+        "monto_ars": 94659.0,
+        "cotizacion_usd": 1123.282307,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-16",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 1222000.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Corralon",
+        "proveedor": "Corralon emanuel",
+        "tipo": "compra",
+        "monto_ars": 280800.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierro",
+        "proveedor": "Corralon emanuel",
+        "tipo": "compra",
+        "monto_ars": 19500.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillos",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 761800.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2024-12-30",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 436969.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Arena, alambre, clavos",
+        "proveedor": "Corralon emanuel",
+        "tipo": "compra",
+        "monto_ars": 142012.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierros",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 280800.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Viguetas y ladrillos techo abajo",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 1406600.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 101764.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 709800.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "HASTA ACA MANO DE OBRA= $5.240.000 (USD 4.385)",
+        "tipo": "pago_mo",
+        "monto_ars": 499510.0,
+        "cotizacion_usd": 1195.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento, hierros",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 543400.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "$ 600k",
+        "tipo": "pago_mo",
+        "monto_ars": 600000.0,
+        "cotizacion_usd": 1233.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales arena y cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 500000.0,
+        "cotizacion_usd": 1228.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-28",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillos de arriba mas hierros",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 1200000.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-30",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800k losa",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-31",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "100k deuda",
+        "tipo": "pago_mo",
+        "monto_ars": 100000.0,
+        "cotizacion_usd": 1228.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-01-28",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Arena y granza",
+        "proveedor": "Quedan 346.000 a favor de marcos",
+        "tipo": "compra",
+        "monto_ars": 200000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-04",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "700000",
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales y caños pvc",
+        "proveedor": "Quedan 203 a favor + 300k entregados",
+        "tipo": "compra",
+        "monto_ars": 143000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Seguro de accidentes sancor",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 88808.0,
+        "cotizacion_usd": 1203.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas Enero",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 81192.0,
+        "cotizacion_usd": 1203.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "400k a albañiles",
+        "tipo": "pago_mo",
+        "monto_ars": 400000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-14",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento cal arena",
+        "proveedor": "Corralon",
+        "tipo": "compra",
+        "monto_ars": 347000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierros",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 203422.0,
+        "cotizacion_usd": 1205.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Caño",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 9000.0,
+        "cotizacion_usd": 1190.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillos",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 918158.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-22",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2 Bachas Piazza  baño PA",
+        "proveedor": "Mercado libre",
+        "tipo": "compra",
+        "monto_ars": 139600.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2 Monocomandos baño PA",
+        "proveedor": "Mercado Libre",
+        "tipo": "compra",
+        "monto_ars": 158000.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "450k a albañiles",
+        "tipo": "pago_mo",
+        "monto_ars": 450000.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-02-28",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Seguro de accidentes sancor",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 89846.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Viguetas y ladrillos techo",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 1219222.0,
+        "cotizacion_usd": 1195.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "600k a albañiles",
+        "tipo": "pago_mo",
+        "monto_ars": 600000.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento, cal viva y alambre",
+        "proveedor": "corralon emanuel",
+        "tipo": "compra",
+        "monto_ars": 256800.0,
+        "cotizacion_usd": 1200.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 94955.0,
+        "cotizacion_usd": 1233.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-13",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "300k albañiles",
+        "tipo": "pago_mo",
+        "monto_ars": 300000.0,
+        "cotizacion_usd": 1195.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-16",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Alquiler andamios",
+        "proveedor": "135k andamios 25k flete",
+        "tipo": "compra",
+        "monto_ars": 160000.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillo y arena",
+        "proveedor": "corralon emanuel",
+        "tipo": "compra",
+        "monto_ars": 242000.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Caño chapa",
+        "proveedor": "Caño chapa",
+        "tipo": "compra",
+        "monto_ars": 80000.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hormigon h17 PA",
+        "proveedor": "Terralon",
+        "tipo": "compra",
+        "monto_ars": 801975.0,
+        "cotizacion_usd": 1275.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "Albañiles",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-21",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materialea y maya Techo PA",
+        "proveedor": "Materiales Corralon Emmanuel",
+        "tipo": "compra",
+        "monto_ars": 358500.0,
+        "cotizacion_usd": 1298.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-26",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "200k albañiles",
+        "tipo": "pago_mo",
+        "monto_ars": 200000.0,
+        "cotizacion_usd": 1275.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-28",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "2x Calefon volcan 14 gn no automatico",
+        "proveedor": "On city hiper construccion",
+        "tipo": "compra",
+        "monto_ars": 757000.0,
+        "cotizacion_usd": 1275.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-31",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "Albañiles 700",
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1275.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-04",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Bobedilla y mallas",
+        "proveedor": "corralon emmanuel",
+        "tipo": "compra",
+        "monto_ars": 692000.0,
+        "cotizacion_usd": 1275.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-04",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "bomba hormigon +1h",
+        "proveedor": "bomba hormigon",
+        "tipo": "pago_mo",
+        "monto_ars": 285000.0,
+        "cotizacion_usd": 1275.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento cal arena",
+        "proveedor": "emmanuel",
+        "tipo": "compra",
+        "monto_ars": 197500.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "expensa y deuda expensa",
+        "proveedor": "junio+Abril",
+        "tipo": "compra",
+        "monto_ars": 181616.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Telgopor",
+        "proveedor": "fabrica telgopor cerca corralon",
+        "tipo": "compra",
+        "monto_ars": 125000.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "700 losa PA",
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Mas telgopor",
+        "proveedor": "Chau cepo, telgopor de nuevo",
+        "tipo": "compra",
+        "monto_ars": 126000.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-14",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800 una parte marcos otra ricardo",
+        "tipo": "pago_mo",
+        "monto_ars": 579700.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800 una parte marcos otra ricardo",
+        "tipo": "pago_mo",
+        "monto_ars": 220300.0,
+        "cotizacion_usd": 1210.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-04-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "malla revoque grueso x6",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 5622.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "mape hidrofugo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 44368.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño y pegamento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 27977.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 708000.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 262500.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1197.5,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 99054.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Seguro albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 82970.0,
+        "cotizacion_usd": 1155.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "650",
+        "tipo": "pago_mo",
+        "monto_ars": 650000.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1130.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-16",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "arena cal",
+        "proveedor": "emmanuel",
+        "tipo": "compra",
+        "monto_ars": 119000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-16",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "mape hidrofugo",
+        "proveedor": "ferreteros",
+        "tipo": "compra",
+        "monto_ars": 11320.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-16",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Container",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 414000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 103500.0,
+        "cotizacion_usd": 1177.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-30",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Mape hidrofugo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 9000.0,
+        "cotizacion_usd": 1177.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 247500.0,
+        "cotizacion_usd": 1177.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1177.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento y materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 220000.0,
+        "cotizacion_usd": 1140.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Seguro albañil",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 83000.0,
+        "cotizacion_usd": 1140.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "800",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1140.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Caño tanque",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 13700.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Container y baño quimico",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 55000.0,
+        "cotizacion_usd": 1188.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-12",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño bajada agua",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 251000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-18",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "600 (2feriados)",
+        "tipo": "pago_mo",
+        "monto_ars": 600000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Container",
+        "proveedor": "pago del pozo",
+        "tipo": "compra",
+        "monto_ars": 90000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "codos",
+        "proveedor": "pago del pozo - ferreteros",
+        "tipo": "compra",
+        "monto_ars": 2000.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Caños Plomeria",
+        "proveedor": "pago del pozo - Darsie",
+        "tipo": "pago_mo",
+        "monto_ars": 72826.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-24",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Caños GAS",
+        "proveedor": "pago del pozo - Darsie",
+        "tipo": "compra",
+        "monto_ars": 715592.0,
+        "cotizacion_usd": 1160.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-24",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "1dia enfermo",
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-26",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "corralon cal y cemento",
+        "proveedor": "corralon",
+        "tipo": "compra",
+        "monto_ars": 119582.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-26",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "corralon cal y cemento",
+        "proveedor": "corralon",
+        "tipo": "compra",
+        "monto_ars": 47918.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-26",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "grampa y tarugo conexion tanque",
+        "proveedor": "grampa y tarugo conexion tanque",
+        "tipo": "compra",
+        "monto_ars": 3100.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-26",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "sombrerete y caño ventilacion",
+        "proveedor": "sombrerete y caño ventilacion",
+        "tipo": "compra",
+        "monto_ars": 30480.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-26",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "disco de corte y silicona",
+        "proveedor": "disco de corte y silicona",
+        "tipo": "compra",
+        "monto_ars": 3700.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-26",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Caño termo fusion S/B tanque",
+        "proveedor": "EASY",
+        "tipo": "compra",
+        "monto_ars": 53900.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "flete caño gas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 17500.0,
+        "cotizacion_usd": 1180.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño gas faltante",
+        "proveedor": "darsie",
+        "tipo": "compra",
+        "monto_ars": 61000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "------Comenzamos por metro-----",
+        "tipo": "pago_mo",
+        "monto_ars": 155000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-06-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Seguro albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 82970.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-11",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "llave paso agua",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 38700.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño agua cocina",
+        "proveedor": "darsie",
+        "tipo": "compra",
+        "monto_ars": 50000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "materiales revoque",
+        "proveedor": "plata del pozo - corralon",
+        "tipo": "compra",
+        "monto_ars": 494000.0,
+        "cotizacion_usd": 1300.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 506000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 151000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-23",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 400000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-25",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 350000.0,
+        "cotizacion_usd": 1270.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-07-25",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "flete andamio",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 45000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-01",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento y cal",
+        "proveedor": "Donomac EX Emmanuel",
+        "tipo": "compra",
+        "monto_ars": 239550.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-01",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-01",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Andamios",
+        "proveedor": "Alquilo todo colon",
+        "tipo": "compra",
+        "monto_ars": 455000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-04",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Bobedilla cal y arena",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 120860.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Ladrillos bloque medianera",
+        "proveedor": "Donomac ex ema",
+        "tipo": "compra",
+        "monto_ars": 49500.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "Placard derecho, baño una parte, medianera derecha",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 116600.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-18",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Plomeria PA",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 40950.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-18",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Donomac ladrillo y cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 15240.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "arena 150 revoque fino con flete",
+        "proveedor": "Ferreteria corralon ROLLE",
+        "tipo": "compra",
+        "monto_ars": 270000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 300000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Codos plomeria",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 21000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento y cal",
+        "proveedor": "Donomac",
+        "tipo": "compra",
+        "monto_ars": 142000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento, cal, flete",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 164800.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "fratacho",
+        "proveedor": "ferreteros",
+        "tipo": "compra",
+        "monto_ars": 23075.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caños ventilacion",
+        "proveedor": "darsie",
+        "tipo": "compra",
+        "monto_ars": 85000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-08-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "del pozo",
+        "tipo": "pago_mo",
+        "monto_ars": 600000.0,
+        "cotizacion_usd": 1310.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Disco",
+        "proveedor": "del pozo",
+        "tipo": "compra",
+        "monto_ars": 14640.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "arena, cal, cajitas, flete",
+        "proveedor": "del pozo",
+        "tipo": "compra",
+        "monto_ars": 150000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas sept",
+        "proveedor": "mp",
+        "tipo": "compra",
+        "monto_ars": 110850.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "pozo",
+        "tipo": "pago_mo",
+        "monto_ars": 235360.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-12",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "ricardo - pozo en 0",
+        "tipo": "pago_mo",
+        "monto_ars": 364640.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-12",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "arena",
+        "proveedor": "ricardo",
+        "tipo": "compra",
+        "monto_ars": 125000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-12",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "arena",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 32000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-13",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "hierro",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 9900.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-14",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 850000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-19",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "codos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 9800.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-19",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 600000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-09-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "codos",
+        "proveedor": "darsie",
+        "tipo": "compra",
+        "monto_ars": 8400.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "codos",
+        "proveedor": "darsie",
+        "tipo": "compra",
+        "monto_ars": 5300.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "codos",
+        "proveedor": "darsie",
+        "tipo": "compra",
+        "monto_ars": 10600.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "instalacion agua",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 333800.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "arena",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 24000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 8000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 124000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-07",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 9300.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-07",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-07",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 104400.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 148500.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "tubo fusion",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 16100.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 500000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 600000.0,
+        "cotizacion_usd": 1370.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "arena",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 90000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño agua",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 27500.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "baño quimico",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 164700.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pegamento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 284000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "70% placard",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 2141479.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": "FINAL PARAGUAYOS - Comenzó Sergio",
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "perfil escalera",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 180000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pastina",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 18500.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cruceta y espaciador",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 8000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pastina",
+        "proveedor": "35-10 nota credito",
+        "tipo": "compra",
+        "monto_ars": 25000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "contenedor",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 100000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-29",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 1000000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-10-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 133500.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-09",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "codo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 3263.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-01",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "arena",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 16000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pegamento ceramico",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 39600.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "disco diamantado",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 8900.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "adhesivo impermeable",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 14800.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "aquasystem",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 9700.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-17",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "guardacanto",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 10400.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-18",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "tornillos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 3400.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-19",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pegamento pastina",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 25700.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-20",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "llave gas x2",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 41400.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-21",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 300000.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-11-22",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "70% cocina y desayunador sin mesada",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 1165000.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-04",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 135200.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-13",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Rentas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 5000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 52215.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caños desague",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 102000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cable, fichas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 39200.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Tubos, curvas, codos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 22262.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "curva caño",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 5072.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-02",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "union y cuplas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 3250.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "llave acople codo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 10000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Codos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 28361.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "codos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 11600.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "tubo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 4052.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "rosca, pegamento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 3033.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño trenzado",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 29242.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "curva chapa articulada",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 6067.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-03",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "aerosol epoxi",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 13000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "disco y silicona",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 6700.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "nivel",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 16100.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "adhesivo impermeable",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 45805.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-05",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 126000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-05",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 290000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 150000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-07",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Baño quimico",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 102000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-21",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Instalación GAS",
+        "proveedor": "Omar",
+        "tipo": "compra",
+        "monto_ars": 2000000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Instalacion GAS",
+        "proveedor": "Omar",
+        "tipo": "pago_mo",
+        "monto_ars": 430000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-23",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 1000000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-23",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Pegamento ceramico",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 45800.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pintura",
+        "proveedor": "x6 cuotas",
+        "tipo": "compra",
+        "monto_ars": 511700.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-26",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pintura",
+        "proveedor": "x 6 cuotas",
+        "tipo": "compra",
+        "monto_ars": 1000000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Ceramico faltante y pastina oscura",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 67000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-28",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "flete 2 aberturas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 60000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento arena",
+        "proveedor": "32800+16000",
+        "tipo": "compra",
+        "monto_ars": 48800.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-23",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-30",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "rodillo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 21500.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "impermeable",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 51300.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 32750.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "impermeable",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 32717.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento y pastina",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 63900.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 44373.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "arena",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 70000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "curva 90",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 7200.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "caño",
+        "proveedor": "acerco",
+        "tipo": "compra",
+        "monto_ars": 26400.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 1000000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "expensa a",
+        "proveedor": "se dividieron las expensas",
+        "tipo": "compra",
+        "monto_ars": 127600.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "expensa b",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 127600.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "seña transferencia techo galeria",
+        "proveedor": "TH Sol. Met.  2 x 3,15x5",
+        "tipo": "compra",
+        "monto_ars": 100000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Pozo izquierdo cloaca 46mt",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 920000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-09",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pintecord mas pint exterior",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 34688.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-04",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pintecord mas pint exterior",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 136866.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "seña 50% techo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 2830000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "alpa ceramicos faltantes",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 42000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "contenedor",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 135000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "camara septica y caños",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 862000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-19",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 1000000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pozo derecho",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 500000.0,
+        "cotizacion_usd": 1430.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Cable subterráneo y coarrugado",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 140000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Pintura interior 20l",
+        "proveedor": "500-151",
+        "tipo": "compra",
+        "monto_ars": 151810.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pastina",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 38000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pegamento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 24600.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-17",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "vidrios",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 30900.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "ladrillo y sika",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 23700.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-12",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "curva chapa y acuadict",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 14216.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-19",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 32700.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-13",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pisos patio frente",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 178133.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-14",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "caño cloaca",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 39000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "pozo derecho",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 420000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "conexion pozos",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 100000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "conexion pozos",
+        "proveedor": "20 del pozo 100+20 conexion total",
+        "tipo": "pago_mo",
+        "monto_ars": 20000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "corralon piso frente",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 324000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-23",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Pegamento ceramico",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 36500.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-23",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 104000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-25",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "codo",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 4300.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-27",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 1400000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Baño quimico blindbox",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 72000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-06",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales vereda",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 404000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-06",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 350000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 350000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-07",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "Ceramicos cocina",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 65170.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Expensas",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 265400.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-12",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 700000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-13",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Albañiles",
+        "proveedor": null,
+        "tipo": "pago_mo",
+        "monto_ars": 300000.0,
+        "cotizacion_usd": 1415.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-13",
+        "persona": "Ricardo",
+        "tags": []
+      },
+      {
+        "descripcion": "30% faltante placard y cocina",
+        "proveedor": "falta granito aparte - Saldo completo",
+        "tipo": "compra",
+        "monto_ars": 1417000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "TH 50% restante techo frente",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 3130000.0,
+        "cotizacion_usd": 1420.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Bacha doble jhonson",
+        "proveedor": "Merlino",
+        "tipo": "compra",
+        "monto_ars": 204000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "seña 60% mesada granito",
+        "proveedor": "bordesio granitos",
+        "tipo": "compra",
+        "monto_ars": 631000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-25",
+        "persona": "Marcos",
+        "tags": []
+      }
     ],
-    gastos: [
-      // ── Terreno ──────────────────────────────────────────────
-      { tipo:"terreno", descripcion:"Terreno Cuestas Mza 129 lote 16", persona:"Ricardo", monto_ars:26617500,   cotizacion_usd:1050, fecha:"2024-04-30" },
-      // ── Etapa inicial (Ricardo, sin cotiz → usando histórico) ─
-      { tipo:"compra",  descripcion:"Comision y sellados",              persona:"Ricardo", monto_ars:321300,     cotizacion_usd:1050, fecha:"2024-04-30" },
-      { tipo:"compra",  descripcion:"Amojonamiento Manantiales",        persona:"Ricardo", monto_ars:344718,     cotizacion_usd:1100, fecha:"2024-05-14" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:53922,      cotizacion_usd:1100, fecha:"2024-05-15" },
-      { tipo:"compra",  descripcion:"Planos",                           persona:"Ricardo", monto_ars:653300,     cotizacion_usd:1390, fecha:"2024-07-18" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:75900,      cotizacion_usd:1380, fecha:"2024-08-15" },
-      { tipo:"compra",  descripcion:"Permiso de edificacion",           persona:"Ricardo", monto_ars:432234,     cotizacion_usd:1380, fecha:"2024-08-16" },
-      { tipo:"pago_mo", descripcion:"Replanteo",                        persona:"Ricardo", monto_ars:29366,      cotizacion_usd:1380, fecha:"2024-08-27" },
-      { tipo:"compra",  descripcion:"Expensas y muni",                  persona:"Ricardo", monto_ars:98225,      cotizacion_usd:1270, fecha:"2024-09-16" },
-      { tipo:"pago_mo", descripcion:"Movimiento de Suelo",              persona:"Ricardo", monto_ars:863583,     cotizacion_usd:1190, fecha:"2024-10-22", proveedor:"Simon Construcciones" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:84109,      cotizacion_usd:1190, fecha:"2024-10-22" },
-      { tipo:"compra",  descripcion:"Materiales",                       persona:"Ricardo", monto_ars:118655,     cotizacion_usd:1190, fecha:"2024-10-22" },
-      { tipo:"compra",  descripcion:"Pilar Luz - Materiales",           persona:"Ricardo", monto_ars:218389,     cotizacion_usd:1190, fecha:"2024-10-24" },
-      { tipo:"compra",  descripcion:"Materiales Pilar",                 persona:"Ricardo", monto_ars:25204,      cotizacion_usd:1190, fecha:"2024-10-25" },
-      { tipo:"compra",  descripcion:"Materiales",                       persona:"Ricardo", monto_ars:714000,     cotizacion_usd:1190, fecha:"2024-10-28" },
-      { tipo:"compra",  descripcion:"Puertas y ventanas, coloc y flete",persona:"Marcos",  monto_ars:7361950,    cotizacion_usd:1130, fecha:"2024-11-01", proveedor:"La Banderola - Fernando" },
-      { tipo:"compra",  descripcion:"2x Griferia monocomando cocina",   persona:"Marcos",  monto_ars:66490,      cotizacion_usd:1132, fecha:"2024-11-06", proveedor:"Kubel - Mercado Libre" },
-      { tipo:"compra",  descripcion:"2x Griferias FV pampa ducha bidet",persona:"Marcos",  monto_ars:371328,     cotizacion_usd:1132, fecha:"2024-11-06", proveedor:"Mercado libre" },
-      { tipo:"compra",  descripcion:"Inodoro, bidet y vanitori",        persona:"Marcos",  monto_ars:1931391,    cotizacion_usd:1115, fecha:"2024-11-07", proveedor:"Darsie" },
-      { tipo:"pago_mo", descripcion:"Albañiles, caño pvc, hierro",      persona:"Ricardo", monto_ars:910180,     cotizacion_usd:1130, fecha:"2024-11-11" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Marcos",  monto_ars:91982,      cotizacion_usd:1130, fecha:"2024-11-12" },
-      { tipo:"pago_mo", descripcion:"Reduce, cloaca, pilar",            persona:"Ricardo", monto_ars:299318,     cotizacion_usd:1130, fecha:"2024-11-13" },
-      { tipo:"compra",  descripcion:"Ceramico Arcadia Marfil + legno nogal", persona:"Marcos", monto_ars:1063944, cotizacion_usd:1115, fecha:"2024-11-13", proveedor:"Darsie" },
-      { tipo:"pago_mo", descripcion:"Albañiles, cloaca, codo darsie",   persona:"Ricardo", monto_ars:395500,     cotizacion_usd:1130, fecha:"2024-11-17" },
-      { tipo:"compra",  descripcion:"2 Bachas Piazza Baño PA",          persona:"Marcos",  monto_ars:126967,     cotizacion_usd:1137.50, fecha:"2024-11-17", proveedor:"Mercado Libre" },
-      { tipo:"compra",  descripcion:"2 Monocomando Baño PA",            persona:"Marcos",  monto_ars:132719,     cotizacion_usd:1137.50, fecha:"2024-11-18", proveedor:"Mercado Libre" },
-      { tipo:"compra",  descripcion:"Set Accesorios Peirano para baños",persona:"Marcos",  monto_ars:200622,     cotizacion_usd:1127, fecha:"2024-11-22", proveedor:"Mercado libre" },
-      { tipo:"compra",  descripcion:"ladrillo 6x13 4x18, hierro",       persona:"Marcos",  monto_ars:984515,     cotizacion_usd:1115.15, fecha:"2024-11-27", proveedor:"Platea - Terralon" },
-      { tipo:"compra",  descripcion:"Hormigon",                         persona:"Marcos",  monto_ars:1733118,    cotizacion_usd:1115.15, fecha:"2024-11-27", proveedor:"Platea - Terralon" },
-      { tipo:"compra",  descripcion:"Materiales",                       persona:"Ricardo", monto_ars:7910,       cotizacion_usd:1130, fecha:"2024-11-27" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:63800,      cotizacion_usd:1130, fecha:"2024-11-28" },
-      { tipo:"pago_mo", descripcion:"Albañiles - hierro, pvc",          persona:"Ricardo", monto_ars:327000,     cotizacion_usd:1130, fecha:"2024-12-01" },
-      { tipo:"compra",  descripcion:"Ventanas Alupanel",                persona:"Marcos",  monto_ars:1690000,    cotizacion_usd:1150, fecha:"2024-12-03", proveedor:"Alupanel" },
-      { tipo:"compra",  descripcion:"Cerámico piso living",             persona:"Marcos",  monto_ars:650000,     cotizacion_usd:1150, fecha:"2024-12-05", proveedor:"Darsie" },
-      { tipo:"compra",  descripcion:"Mesada cocina granito",            persona:"Marcos",  monto_ars:420000,     cotizacion_usd:1150, fecha:"2024-12-08", proveedor:"Granitería" },
-      { tipo:"pago_mo", descripcion:"Albañiles diciembre semana 1",     persona:"Ricardo", monto_ars:600000,     cotizacion_usd:1180, fecha:"2024-12-10" },
-      { tipo:"compra",  descripcion:"Pintura interior - 20 lts",        persona:"Marcos",  monto_ars:180000,     cotizacion_usd:1180, fecha:"2024-12-12", proveedor:"Pinturerías Rex" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:90300,      cotizacion_usd:1180, fecha:"2024-12-15" },
-      { tipo:"pago_mo", descripcion:"Albañiles diciembre semana 2",     persona:"Ricardo", monto_ars:600000,     cotizacion_usd:1200, fecha:"2024-12-20" },
-      { tipo:"compra",  descripcion:"Grifería cocina FV",               persona:"Marcos",  monto_ars:95000,      cotizacion_usd:1200, fecha:"2025-01-08", proveedor:"Mercado Libre" },
-      { tipo:"pago_mo", descripcion:"Albañiles enero",                  persona:"Ricardo", monto_ars:800000,     cotizacion_usd:1250, fecha:"2025-01-15" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:95000,      cotizacion_usd:1250, fecha:"2025-01-20" },
-      { tipo:"compra",  descripcion:"Electrico - tablero y materiales", persona:"Marcos",  monto_ars:620000,     cotizacion_usd:1280, fecha:"2025-01-25", proveedor:"Electricidad Sur" },
-      { tipo:"pago_mo", descripcion:"Albañiles febrero semana 1",       persona:"Ricardo", monto_ars:700000,     cotizacion_usd:1300, fecha:"2025-02-05" },
-      { tipo:"compra",  descripcion:"Porcelanato baño principal",       persona:"Marcos",  monto_ars:480000,     cotizacion_usd:1300, fecha:"2025-02-10", proveedor:"Darsie" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:98000,      cotizacion_usd:1300, fecha:"2025-02-15" },
-      { tipo:"pago_mo", descripcion:"Albañiles febrero semana 2",       persona:"Ricardo", monto_ars:700000,     cotizacion_usd:1320, fecha:"2025-02-20" },
-      { tipo:"compra",  descripcion:"Sanitarios 2do baño",              persona:"Marcos",  monto_ars:380000,     cotizacion_usd:1350, fecha:"2025-02-28", proveedor:"Darsie" },
-      { tipo:"pago_mo", descripcion:"Albañiles marzo semana 1",         persona:"Ricardo", monto_ars:900000,     cotizacion_usd:1380, fecha:"2025-03-07" },
-      { tipo:"compra",  descripcion:"Expensas",                         persona:"Ricardo", monto_ars:102000,     cotizacion_usd:1380, fecha:"2025-03-16" },
-      { tipo:"compra",  descripcion:"Andamio alquiler",                 persona:"Ricardo", monto_ars:160000,     cotizacion_usd:1400, fecha:"2025-03-17" },
-      { tipo:"compra",  descripcion:"Materiales revoque",               persona:"Ricardo", monto_ars:242000,     cotizacion_usd:1400, fecha:"2025-03-18" },
-      { tipo:"compra",  descripcion:"Caño chapa techo",                 persona:"Ricardo", monto_ars:80000,      cotizacion_usd:1400, fecha:"2025-03-19" },
-      { tipo:"pago_mo", descripcion:"Albañiles - 400 para cemento",     persona:"Ricardo", monto_ars:560000,     cotizacion_usd:1400, fecha:"2025-03-20" },
-    ],
+    "personas": [
+      {
+        "nombre": "Marcos",
+        "rol": "dueno"
+      },
+      {
+        "nombre": "Ricardo",
+        "rol": "dueno"
+      }
+    ]
   },
   {
-    nombre: "Brisas",
-    direccion: "Brisas Mza 15 lote 11, Córdoba",
-    fecha_inicio: "2025-03-20",
-    color: "#1D9E75",
-    personas: [
-      { nombre: "Marcos", rol: "dueno" },
-      { nombre: "Sergio", rol: "contratista" },
+    "nombre": "Brisas",
+    "gastos": [
+      {
+        "descripcion": "Terreno Brisas Mza 15 lote 11",
+        "proveedor": null,
+        "tipo": "terreno",
+        "monto_ars": 87000000.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-03-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Planos colegio de Arquitectos",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 744562.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-10",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Planos Caja Ing y Arq",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 2574405.0,
+        "cotizacion_usd": 1450.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-12-11",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Estudio de Suelo y Calculo estructura",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 800000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2025-05-01",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Agua Cordobesas Conexion",
+        "proveedor": "4 cuotas",
+        "tipo": "compra",
+        "monto_ars": 820000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-06-01",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Pilar de Luz Premoldeado Celotti",
+        "proveedor": "pilar y flete",
+        "tipo": "compra",
+        "monto_ars": 320000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-19",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Materiales Luz de Obra",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 116000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Instalacion Luz de Obra",
+        "proveedor": "Miguel Cabrera",
+        "tipo": "compra",
+        "monto_ars": 150000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-01-21",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "tejido 80% cerco",
+        "proveedor": "Meli",
+        "tipo": "compra",
+        "monto_ars": 150000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "palos cerco",
+        "proveedor": "La veta",
+        "tipo": "compra",
+        "monto_ars": 85000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "flete palos cerco",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 30000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "pala vizcachera",
+        "proveedor": "meli",
+        "tipo": "compra",
+        "monto_ars": 80000.0,
+        "cotizacion_usd": 1500.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-02-18",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Blindbox contenedor y bq",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 340000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Sergio",
+        "proveedor": "2 dias  - 750 a cuenta de pozos y armado (25k el m)",
+        "tipo": "pago_mo",
+        "monto_ars": 750000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-20",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierro 12 6 barras",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 117000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierro 10 8 barras",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 107000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierro 8 60 barras",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 524000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierro 6 20 barras",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 100000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Hierro 4 18barras",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 41000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Cemento Holcim 25kg 40u",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 243000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "alambre n17 5kg",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 23000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "alambre n9 10kg",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 42100.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "disco de corte 6",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 11500.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "flete merlino",
+        "proveedor": "merlino",
+        "tipo": "compra",
+        "monto_ars": 30000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-23",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Merlino Hierro y Nylon",
+        "proveedor": "merlino 20*8, 20*6, 20*4, 80m nylon (0,2 y 0,3)",
+        "tipo": "compra",
+        "monto_ars": 450000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Sergio",
+        "proveedor": "4 dias trabajados",
+        "tipo": "pago_mo",
+        "monto_ars": 1500000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-27",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "seguro sancor",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 96254.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-03-31",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Sergio",
+        "proveedor": "el 6/4 llovio, adelanto",
+        "tipo": "pago_mo",
+        "monto_ars": 1000000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-07",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "arena gruesa",
+        "proveedor": "jose",
+        "tipo": "compra",
+        "monto_ars": 130000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "piedra 1-3",
+        "proveedor": "jose",
+        "tipo": "compra",
+        "monto_ars": 260000.0,
+        "cotizacion_usd": 1400.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Flete Materiales terralon",
+        "proveedor": "terralon",
+        "tipo": "compra",
+        "monto_ars": 33000.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Homrigon h21 6m3",
+        "proveedor": "terralon",
+        "tipo": "compra",
+        "monto_ars": 940000.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "Bomba Hormigon",
+        "proveedor": "terralon",
+        "tipo": "pago_mo",
+        "monto_ars": 350000.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "ladrillo palmar portante p18",
+        "proveedor": "terralon",
+        "tipo": "compra",
+        "monto_ars": 1045814.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "ladrillon de 18 350u",
+        "proveedor": "terralon",
+        "tipo": "compra",
+        "monto_ars": 122577.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "bovedilla comun 200u",
+        "proveedor": "terralon",
+        "tipo": "compra",
+        "monto_ars": 39400.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      },
+      {
+        "descripcion": "cemento avellaneda 80u",
+        "proveedor": null,
+        "tipo": "compra",
+        "monto_ars": 466470.0,
+        "cotizacion_usd": 1380.0,
+        "cotizacion_fuente": "manual",
+        "fecha": "2026-04-08",
+        "persona": "Marcos",
+        "tags": []
+      }
     ],
-    gastos: [
-      { tipo:"terreno", descripcion:"Terreno Brisas Mza 15 lote 11",        persona:"Marcos", monto_ars:87000000,  cotizacion_usd:1450, fecha:"2025-03-20" },
-      { tipo:"compra",  descripcion:"Planos colegio de Arquitectos",          persona:"Marcos", monto_ars:744562,    cotizacion_usd:1450, fecha:"2025-12-10" },
-      { tipo:"compra",  descripcion:"Planos Caja Ing y Arq",                  persona:"Marcos", monto_ars:2574405,   cotizacion_usd:1450, fecha:"2025-12-11" },
-      { tipo:"compra",  descripcion:"Estudio de Suelo y Calculo estructura",  persona:"Marcos", monto_ars:800000,    cotizacion_usd:1500, fecha:"2025-05-01" },
-      { tipo:"compra",  descripcion:"Agua Cordobesas Conexion (4 cuotas)",    persona:"Marcos", monto_ars:820000,    cotizacion_usd:1500, fecha:"2026-06-01" },
-      { tipo:"compra",  descripcion:"Pilar de Luz Premoldeado Celotti",       persona:"Marcos", monto_ars:320000,    cotizacion_usd:1500, fecha:"2026-01-19", proveedor:"Celotti" },
-      { tipo:"compra",  descripcion:"Materiales Luz de Obra",                 persona:"Marcos", monto_ars:116000,    cotizacion_usd:1500, fecha:"2026-01-20" },
-      { tipo:"compra",  descripcion:"Instalacion Luz de Obra",                persona:"Marcos", monto_ars:150000,    cotizacion_usd:1500, fecha:"2026-01-21", proveedor:"Miguel Cabrera" },
-      { tipo:"compra",  descripcion:"tejido 80% cerco",                       persona:"Marcos", monto_ars:150000,    cotizacion_usd:1500, fecha:"2026-02-18", proveedor:"Meli" },
-      { tipo:"compra",  descripcion:"palos cerco",                            persona:"Marcos", monto_ars:85000,     cotizacion_usd:1500, fecha:"2026-02-18", proveedor:"La veta" },
-      { tipo:"compra",  descripcion:"flete palos cerco",                      persona:"Marcos", monto_ars:30000,     cotizacion_usd:1500, fecha:"2026-02-18" },
-      { tipo:"compra",  descripcion:"pala vizcachera",                        persona:"Marcos", monto_ars:80000,     cotizacion_usd:1500, fecha:"2026-02-18", proveedor:"Meli" },
-      { tipo:"compra",  descripcion:"Blindbox contenedor y bq",               persona:"Marcos", monto_ars:340000,    cotizacion_usd:1400, fecha:"2026-03-20" },
-      { tipo:"pago_mo", descripcion:"Sergio - 2 dias pozos y armado (25k/m)", persona:"Marcos", monto_ars:750000,    cotizacion_usd:1400, fecha:"2026-03-20", proveedor:"Sergio" },
-      { tipo:"compra",  descripcion:"Hierro 12 - 6 barras",                   persona:"Marcos", monto_ars:117000,    cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"Hierro 10 - 8 barras",                   persona:"Marcos", monto_ars:107000,    cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"Hierro 8 - 60 barras",                   persona:"Marcos", monto_ars:524000,    cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"Hierro 6 - 20 barras",                   persona:"Marcos", monto_ars:100000,    cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"Hierro 4 - 18 barras",                   persona:"Marcos", monto_ars:41000,     cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"Cemento Holcim 25kg - 40u",              persona:"Marcos", monto_ars:243000,    cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"alambre n17 5kg",                        persona:"Marcos", monto_ars:23000,     cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"alambre n9 10kg",                        persona:"Marcos", monto_ars:42100,     cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"disco de corte 6",                       persona:"Marcos", monto_ars:11500,     cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"flete merlino",                          persona:"Marcos", monto_ars:30000,     cotizacion_usd:1400, fecha:"2026-03-23", proveedor:"Merlino" },
-      { tipo:"compra",  descripcion:"Merlino Hierro y Nylon (20*8, 20*6)",    persona:"Marcos", monto_ars:450000,    cotizacion_usd:1400, fecha:"2026-03-27", proveedor:"Merlino" },
-      { tipo:"pago_mo", descripcion:"Sergio - 4 dias trabajados",             persona:"Marcos", monto_ars:1500000,   cotizacion_usd:1400, fecha:"2026-03-27", proveedor:"Sergio" },
-      { tipo:"compra",  descripcion:"seguro sancor",                          persona:"Marcos", monto_ars:96254,     cotizacion_usd:1400, fecha:"2026-03-31" },
-    ],
-  },
+    "personas": [
+      {
+        "nombre": "Marcos",
+        "rol": "dueno"
+      },
+      {
+        "nombre": "Sergio",
+        "rol": "contratista"
+      }
+    ]
+  }
 ]
 
-// ─── Runner ───────────────────────────────────────────────────
+
 async function runMigration(supabaseClient) {
   const { data: { user } } = await supabaseClient.auth.getUser()
-  if (!user) throw new Error('No hay sesión activa. Iniciá sesión primero.')
-
-  console.log(`Migrando datos para usuario: ${user.email}`)
+  if (!user) { console.error('No hay sesión activa. Iniciá sesión primero.'); return }
+  console.log('Migrando para:', user.email)
 
   for (const project of MIGRATION_DATA) {
-    console.log(`\n→ Proyecto: ${project.nombre}`)
+    console.log('\n→ Proyecto:', project.nombre)
 
-    // 1. Create project
     const { data: proj, error: projErr } = await supabaseClient
       .from('proyectos')
-      .insert({
-        nombre: project.nombre,
-        descripcion: project.nombre,
-        direccion: project.direccion,
-        fecha_inicio: project.fecha_inicio,
-        color: project.color,
-        excluir_terreno: true,
-      })
-      .select()
-      .single()
+      .insert({ nombre: project.nombre, excluir_terreno: true, color: project.nombre === 'Brisas' ? '#1D9E75' : '#E86A2B' })
+      .select().single()
+    if (projErr) { console.error('Error proyecto:', projErr.message); continue }
+    console.log('  ✓ Proyecto creado:', proj.id)
 
-    if (projErr) { console.error('Error proyecto:', projErr); continue }
-    console.log(`  ✓ Proyecto creado: ${proj.id}`)
+    await supabaseClient.from('proyecto_usuarios')
+      .insert({ proyecto_id: proj.id, user_id: user.id, rol: 'admin' })
 
-    // 2. Add user as admin
-    await supabaseClient.from('proyecto_usuarios').insert({
-      proyecto_id: proj.id, user_id: user.id, rol: 'admin'
-    })
-
-    // 3. Seed default tags
     await supabaseClient.rpc('seed_proyecto', { pid: proj.id })
 
-    // 4. Create personas
     const personaMap = {}
     for (const p of project.personas) {
-      const { data: persona } = await supabaseClient
-        .from('personas')
+      const { data: persona } = await supabaseClient.from('personas')
         .insert({ proyecto_id: proj.id, nombre: p.nombre, rol: p.rol })
         .select().single()
       if (persona) personaMap[p.nombre] = persona.id
     }
-    console.log(`  ✓ Personas: ${Object.keys(personaMap).join(', ')}`)
+    console.log('  ✓ Personas:', Object.keys(personaMap).join(', '))
 
-    // 5. Insert gastos in batches of 50
     const gastos = project.gastos.map(g => ({
       proyecto_id:       proj.id,
       persona_id:        personaMap[g.persona] || null,
@@ -185,34 +3843,16 @@ async function runMigration(supabaseClient) {
 
     let inserted = 0
     for (let i = 0; i < gastos.length; i += 50) {
-      const batch = gastos.slice(i, i + 50)
-      const { error } = await supabaseClient.from('gastos').insert(batch)
-      if (error) console.error(`  ✗ Batch ${i}:`, error.message)
-      else inserted += batch.length
+      const { error } = await supabaseClient.from('gastos').insert(gastos.slice(i, i+50))
+      if (error) console.error('  ✗ Batch error:', error.message)
+      else inserted += Math.min(50, gastos.length - i)
     }
     console.log(`  ✓ ${inserted}/${gastos.length} gastos insertados`)
   }
-
   console.log('\n✅ Migración completada. Recargá la app.')
 }
 
-// ── Export for Node.js or browser ────────────────────────────
-if (typeof module !== 'undefined' && module.exports) {
-  // Node.js: node migration.js
-  const { createClient } = require('@supabase/supabase-js')
-  const client = createClient(
-    process.env.VITE_SUPABASE_URL,
-    process.env.VITE_SUPABASE_ANON_KEY
-  )
-  // In Node, sign in first:
-  // await client.auth.signInWithPassword({ email: '...', password: '...' })
-  runMigration(client).catch(console.error)
-  module.exports = { runMigration, MIGRATION_DATA }
-} else {
-  // Browser: accedé a window.supabase desde la app de ObraTrack
-  // O ejecutá directamente si supabase está en scope
-  console.log('ObraTrack Migration Script cargado.')
-  console.log('Ejecutá: runMigration(window._supabase)')
-  window.runMigration = runMigration
-  window.MIGRATION_DATA = MIGRATION_DATA
-}
+// Exponer globalmente
+window.runMigration = runMigration
+window.MIGRATION_DATA = MIGRATION_DATA
+console.log('Script cargado. Ejecutá: runMigration(window._supabase)')

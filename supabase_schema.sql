@@ -1,15 +1,13 @@
 -- ============================================================
---  ObraTrack — Supabase Schema v1.0
---  Córdoba, Argentina · Multi-tenant · Roles admin/viewer
+--  ObraTrack — Supabase Schema v2.0 (IDEMPOTENTE)
+--  Seguro para ejecutar múltiples veces sin errores.
 -- ============================================================
 
--- Enable UUID extension
 create extension if not exists "uuid-ossp";
 
--- ============================================================
--- PROYECTOS (tenants)
--- ============================================================
-create table proyectos (
+-- ── TABLAS (IF NOT EXISTS) ────────────────────────────────────
+
+create table if not exists proyectos (
   id              uuid primary key default uuid_generate_v4(),
   nombre          text not null,
   descripcion     text,
@@ -22,10 +20,7 @@ create table proyectos (
   updated_at      timestamptz default now()
 );
 
--- ============================================================
--- USUARIOS DEL PROYECTO (roles: admin | viewer)
--- ============================================================
-create table proyecto_usuarios (
+create table if not exists proyecto_usuarios (
   id          uuid primary key default uuid_generate_v4(),
   proyecto_id uuid references proyectos(id) on delete cascade,
   user_id     uuid references auth.users(id) on delete cascade,
@@ -34,10 +29,7 @@ create table proyecto_usuarios (
   unique(proyecto_id, user_id)
 );
 
--- ============================================================
--- PREFERENCIAS DE USUARIO
--- ============================================================
-create table user_preferences (
+create table if not exists user_preferences (
   user_id              uuid primary key references auth.users(id) on delete cascade,
   tema                 text default 'light' check (tema in ('light', 'dark')),
   cotizacion_fuente    text default 'infodolar_cba' check (
@@ -48,10 +40,7 @@ create table user_preferences (
   updated_at           timestamptz default now()
 );
 
--- ============================================================
--- PERSONAS (dueños y contratistas por proyecto)
--- ============================================================
-create table personas (
+create table if not exists personas (
   id          uuid primary key default uuid_generate_v4(),
   proyecto_id uuid references proyectos(id) on delete cascade,
   nombre      text not null,
@@ -61,10 +50,7 @@ create table personas (
   created_at  timestamptz default now()
 );
 
--- ============================================================
--- TAGS DE GASTO
--- ============================================================
-create table tags (
+create table if not exists tags (
   id          uuid primary key default uuid_generate_v4(),
   proyecto_id uuid references proyectos(id) on delete cascade,
   nombre      text not null,
@@ -73,10 +59,7 @@ create table tags (
   unique(proyecto_id, nombre)
 );
 
--- ============================================================
--- GASTOS (compras + pagos MO)
--- ============================================================
-create table gastos (
+create table if not exists gastos (
   id                  uuid primary key default uuid_generate_v4(),
   proyecto_id         uuid references proyectos(id) on delete cascade,
   persona_id          uuid references personas(id),
@@ -97,10 +80,7 @@ create table gastos (
   updated_at          timestamptz default now()
 );
 
--- ============================================================
--- POZO (préstamos y movimientos entre personas)
--- ============================================================
-create table pozo (
+create table if not exists pozo (
   id          uuid primary key default uuid_generate_v4(),
   proyecto_id uuid references proyectos(id) on delete cascade,
   de_persona  text not null,
@@ -111,27 +91,26 @@ create table pozo (
   created_at  timestamptz default now()
 );
 
--- ============================================================
--- ÍNDICES
--- ============================================================
-create index on gastos(proyecto_id, fecha desc);
-create index on gastos(proyecto_id, tipo);
-create index on gastos(persona_id);
-create index on pozo(proyecto_id, fecha desc);
-create index on personas(proyecto_id);
+-- ── ÍNDICES (IF NOT EXISTS) ───────────────────────────────────
 
--- ============================================================
--- ROW LEVEL SECURITY
--- ============================================================
-alter table proyectos          enable row level security;
-alter table proyecto_usuarios  enable row level security;
-alter table user_preferences   enable row level security;
-alter table personas           enable row level security;
-alter table tags               enable row level security;
-alter table gastos             enable row level security;
-alter table pozo               enable row level security;
+create index if not exists idx_gastos_proyecto_fecha on gastos(proyecto_id, fecha desc);
+create index if not exists idx_gastos_proyecto_tipo  on gastos(proyecto_id, tipo);
+create index if not exists idx_gastos_persona        on gastos(persona_id);
+create index if not exists idx_pozo_proyecto_fecha   on pozo(proyecto_id, fecha desc);
+create index if not exists idx_personas_proyecto     on personas(proyecto_id);
 
--- Helper: ¿el usuario actual tiene acceso al proyecto?
+-- ── ROW LEVEL SECURITY ────────────────────────────────────────
+
+alter table proyectos         enable row level security;
+alter table proyecto_usuarios enable row level security;
+alter table user_preferences  enable row level security;
+alter table personas          enable row level security;
+alter table tags              enable row level security;
+alter table gastos            enable row level security;
+alter table pozo              enable row level security;
+
+-- ── FUNCIONES HELPER (CREATE OR REPLACE = idempotente) ────────
+
 create or replace function tiene_acceso(pid uuid)
 returns boolean language sql security definer as $$
   select exists (
@@ -140,7 +119,6 @@ returns boolean language sql security definer as $$
   );
 $$;
 
--- Helper: ¿el usuario actual es admin del proyecto?
 create or replace function es_admin(pid uuid)
 returns boolean language sql security definer as $$
   select exists (
@@ -149,76 +127,11 @@ returns boolean language sql security definer as $$
   );
 $$;
 
--- proyectos
-create policy "ver proyectos propios" on proyectos
-  for select using (tiene_acceso(id));
-create policy "admin crea proyectos" on proyectos
-  for insert with check (true);
-create policy "admin edita proyecto" on proyectos
-  for update using (es_admin(id));
-create policy "admin elimina proyecto" on proyectos
-  for delete using (es_admin(id));
-
--- proyecto_usuarios
-create policy "ver miembros" on proyecto_usuarios
-  for select using (tiene_acceso(proyecto_id));
-create policy "admin gestiona miembros" on proyecto_usuarios
-  for all using (es_admin(proyecto_id));
-
--- user_preferences
-create policy "solo propio" on user_preferences
-  for all using (user_id = auth.uid());
-
--- personas
-create policy "ver personas" on personas
-  for select using (tiene_acceso(proyecto_id));
-create policy "admin gestiona personas" on personas
-  for all using (es_admin(proyecto_id));
-
--- tags
-create policy "ver tags" on tags
-  for select using (tiene_acceso(proyecto_id));
-create policy "admin gestiona tags" on tags
-  for all using (es_admin(proyecto_id));
-
--- gastos
-create policy "ver gastos" on gastos
-  for select using (tiene_acceso(proyecto_id));
-create policy "cargar gastos" on gastos
-  for insert with check (tiene_acceso(proyecto_id));
-create policy "editar gastos" on gastos
-  for update using (tiene_acceso(proyecto_id));
-create policy "admin elimina gastos" on gastos
-  for delete using (es_admin(proyecto_id));
-
--- pozo
-create policy "ver pozo" on pozo
-  for select using (tiene_acceso(proyecto_id));
-create policy "cargar pozo" on pozo
-  for insert with check (tiene_acceso(proyecto_id));
-create policy "admin elimina pozo" on pozo
-  for delete using (es_admin(proyecto_id));
-
--- ============================================================
--- TRIGGER: updated_at automático
--- ============================================================
 create or replace function set_updated_at()
 returns trigger language plpgsql as $$
 begin new.updated_at = now(); return new; end;
 $$;
 
-create trigger trg_proyectos_updated
-  before update on proyectos
-  for each row execute function set_updated_at();
-
-create trigger trg_gastos_updated
-  before update on gastos
-  for each row execute function set_updated_at();
-
--- ============================================================
--- DATOS SEMILLA (tags por defecto para proyecto nuevo)
--- ============================================================
--- Se insertan vía función al crear un proyecto nuevo desde la app
 create or replace function seed_proyecto(pid uuid)
 returns void language plpgsql as $$
 begin
@@ -229,6 +142,66 @@ begin
     (pid, 'plomería',     '#534AB7'),
     (pid, 'flete',        '#888780'),
     (pid, 'expensas',     '#BA7517'),
-    (pid, 'varios',       '#8E8E93');
+    (pid, 'varios',       '#8E8E93')
+  on conflict (proyecto_id, nombre) do nothing;
 end;
 $$;
+
+-- ── POLÍTICAS RLS (drop if exists + recreate = idempotente) ───
+
+drop policy if exists "ver proyectos propios"    on proyectos;
+drop policy if exists "admin crea proyectos"     on proyectos;
+drop policy if exists "admin edita proyecto"     on proyectos;
+drop policy if exists "admin elimina proyecto"   on proyectos;
+create policy "ver proyectos propios"    on proyectos for select using (tiene_acceso(id));
+create policy "admin crea proyectos"     on proyectos for insert with check (true);
+create policy "admin edita proyecto"     on proyectos for update using (es_admin(id));
+create policy "admin elimina proyecto"   on proyectos for delete using (es_admin(id));
+
+drop policy if exists "ver miembros"             on proyecto_usuarios;
+drop policy if exists "admin gestiona miembros"  on proyecto_usuarios;
+create policy "ver miembros"             on proyecto_usuarios for select using (tiene_acceso(proyecto_id));
+create policy "admin gestiona miembros"  on proyecto_usuarios for all    using (es_admin(proyecto_id));
+
+drop policy if exists "solo propio"              on user_preferences;
+create policy "solo propio"              on user_preferences  for all    using (user_id = auth.uid());
+
+drop policy if exists "ver personas"             on personas;
+drop policy if exists "admin gestiona personas"  on personas;
+create policy "ver personas"             on personas for select using (tiene_acceso(proyecto_id));
+create policy "admin gestiona personas"  on personas for all    using (es_admin(proyecto_id));
+
+drop policy if exists "ver tags"                 on tags;
+drop policy if exists "admin gestiona tags"      on tags;
+create policy "ver tags"                 on tags for select using (tiene_acceso(proyecto_id));
+create policy "admin gestiona tags"      on tags for all    using (es_admin(proyecto_id));
+
+drop policy if exists "ver gastos"               on gastos;
+drop policy if exists "cargar gastos"            on gastos;
+drop policy if exists "editar gastos"            on gastos;
+drop policy if exists "admin elimina gastos"     on gastos;
+create policy "ver gastos"               on gastos for select using (tiene_acceso(proyecto_id));
+create policy "cargar gastos"            on gastos for insert with check (tiene_acceso(proyecto_id));
+create policy "editar gastos"            on gastos for update using (tiene_acceso(proyecto_id));
+create policy "admin elimina gastos"     on gastos for delete using (es_admin(proyecto_id));
+
+drop policy if exists "ver pozo"                 on pozo;
+drop policy if exists "cargar pozo"              on pozo;
+drop policy if exists "admin elimina pozo"       on pozo;
+create policy "ver pozo"                 on pozo for select using (tiene_acceso(proyecto_id));
+create policy "cargar pozo"              on pozo for insert with check (tiene_acceso(proyecto_id));
+create policy "admin elimina pozo"       on pozo for delete using (es_admin(proyecto_id));
+
+-- ── TRIGGERS (drop + recreate = idempotente) ─────────────────
+
+drop trigger if exists trg_proyectos_updated on proyectos;
+create trigger trg_proyectos_updated
+  before update on proyectos
+  for each row execute function set_updated_at();
+
+drop trigger if exists trg_gastos_updated on gastos;
+create trigger trg_gastos_updated
+  before update on gastos
+  for each row execute function set_updated_at();
+
+-- ── FIN — seguro para re-ejecutar en cualquier momento ────────
